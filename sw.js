@@ -1,5 +1,5 @@
 // Shellfire Ridge offline cache. Bump VERSION when the game changes.
-const VERSION = 'sfr-v1';
+const VERSION = 'sfr-v2';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

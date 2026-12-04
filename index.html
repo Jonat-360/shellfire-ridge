@@ -166,6 +166,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     <button class="btn" id="mCamp">Campaign</button>
     <button class="btn" id="mHow">How to play</button>
     <button class="btn fsb" id="mFs">Full screen</button>
+    <button class="btn pri" id="mInst" hidden>Install app</button>
+    <small id="instHint" hidden>To install: open this page in Chrome, tap the &#8942; menu, then Add to home screen and Install.</small>
     <small>Best played in landscape. Touch, mouse and keyboard all work.</small>
   </div>
 </div>
@@ -702,6 +704,10 @@ $('#mHow').onclick=()=>{au();show('sHow')};
 const standalone=()=>matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches;
 const fsOK=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)&&document.fullscreenEnabled!==false;
 function goFs(){au();try{const el=document.documentElement;if(document.fullscreenElement){document.exitFullscreen();return}const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el,{navigationUI:'hide'});if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>banner('Full screen is blocked here','Install the app for full screen'))}catch(e){banner('Full screen is blocked here','Install the app for full screen')}}
+let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#mInst').hidden=false;$('#instHint').hidden=true});
+addEventListener('appinstalled',()=>{$('#mInst').hidden=true;instEv=null});
+$('#mInst').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#mInst').hidden=true};
+if(!standalone()&&/Android/i.test(navigator.userAgent)&&location.protocol==='https:'&&!/claude/.test(location.hostname))setTimeout(()=>{if(!instEv)$('#instHint').hidden=false},2500);
 $$('.fsb').forEach(b=>{if(standalone()||!fsOK)b.hidden=true;b.onclick=goFs});
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 
