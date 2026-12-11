@@ -2,7 +2,7 @@
   "name": "Shellfire Ridge",
   "short_name": "Shellfire",
   "description": "Turn-based artillery on ground that fights back.",
-  "id": "./",
+  "id": "/shellfire-ridge/",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
